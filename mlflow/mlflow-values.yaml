@@ -1,0 +1,14 @@
+# MLflow Helm values — development/practicals setup
+# Install with:
+# helm install mlflow community-charts/mlflow -n mlflow --create-namespace -f mlflow-values.yaml
+
+backendStore:
+  databaseMigration: true
+  defaultSqlitePath: /mlflow/data/mlflow.db
+
+serviceAccount:
+  create: true
+
+service:
+  type: ClusterIP
+  port: 80
